@@ -87,6 +87,9 @@ void Init_Main()
 
 	re4t::init::KeyboardMouseTweaks();
 
+	// Modern third-person KB+M controls (work in progress)
+	re4t::init::ModernControls();
+
 	re4t::init::ControllerTweaks();
 
 	// Install a WndProc hook and register the resulting hWnd for input

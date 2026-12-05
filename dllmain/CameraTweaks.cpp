@@ -316,6 +316,7 @@ void re4t::init::CameraTweaks()
 			if (re4t::cfg->bCameraImprovements 
 				&& re4t::cfg->bResetCameraWhenRunning 
 				&& !re4t::cfg->bUseMouseTurning
+				&& !re4t::cfg->bModernMovement
 				&& isKeyboardMouse())
 			{
 				*fMousePosX = 0.0f;

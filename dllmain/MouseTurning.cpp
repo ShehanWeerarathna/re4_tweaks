@@ -25,8 +25,14 @@ bool ParseMouseTurnModifierCombo(std::string_view in_combo)
 bool bPrevMouseTurnState = false;
 bool bMouseTurnStateChanged = false;
 
+bool ModernMovement_IsActive(); // ModernControls.cpp
+
 bool isMouseTurnEnabled()
 {
+	// Modern camera-relative movement replaces mouse turning entirely.
+	if (ModernMovement_IsActive())
+		return false;
+
 	bool modifierPressed = pInput->is_combo_down(&mouseTurnModifierCombo);
 
 	bool state = re4t::cfg->bUseMouseTurning;

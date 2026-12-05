@@ -86,6 +86,8 @@ public:
 	bool bFixSniperZoom = true;
 	bool bFixSniperFocus = true;
 	bool bFixRetryLoadMouseSelector = true;
+	bool bModernMovement = false;
+	bool bShowModernControlsDebug = false;
 
 	// KEYBOARD
 	bool bFallbackToEnglishKeyIcons = true;

@@ -1073,6 +1073,34 @@ void cfgMenuRender()
 						ImGui::TextWrapped("This bug usually causes people to return to the main menu by mistake, when they actually wanted to just restart from the last checkpoint.");
 					}
 
+					// ModernMovement
+					if ((OptionsFilter.PassFilter("ModernMovement") && OptionsFilter.IsActive()) || !OptionsFilter.IsActive())
+					{
+						ImGui_ColumnSwitch();
+
+						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("ModernMovement", &re4t::cfg->bModernMovement);
+
+						ImGui_ItemSeparator();
+
+						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
+						ImGui::TextWrapped("[Work in progress] W/A/S/D move the character relative to the camera, and the character turns to face the walking direction (no tank controls).");
+						ImGui::TextWrapped("While enabled, UseMouseTurning is ignored. CameraImprovements is recommended. Controllers are not affected.");
+					}
+
+					// ShowModernControlsDebug
+					if ((OptionsFilter.PassFilter("ShowModernControlsDebug") && OptionsFilter.IsActive()) || !OptionsFilter.IsActive())
+					{
+						ImGui_ColumnSwitch();
+
+						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox("ShowModernControlsDebug", &re4t::cfg->bShowModernControlsDebug);
+
+						ImGui_ItemSeparator();
+
+						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
+						ImGui::TextWrapped("[Work in progress] Shows an overlay with Leon's angle, the camera direction and movement keys.");
+						ImGui::TextWrapped("Only useful while developing the modern controls feature.");
+					}
+
 					ImGui_ColumnFinish();
 					ImGui::EndTable();
 				}

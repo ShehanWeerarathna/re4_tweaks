@@ -18,6 +18,8 @@
 
 EndSceneHook esHook;
 
+void ModernControls_DrawDebug(); // ModernControls.cpp
+
 std::vector<UI_Window*> DebugWindows; // Always-on-top debug windows, input only provided when cfgMenu is active
 std::vector<UI_Window*> NewWindows; // Keep newly created windows in a seperate list, so they can be added after we've rendered current list
 
@@ -518,6 +520,9 @@ void EndSceneHook::EndScene_hook(LPDIRECT3DDEVICE9 pDevice)
 
 	// Draw trainer ESP
 	Trainer_ESP();
+
+	// Modern controls debug overlay (only when enabled in ini/menu)
+	ModernControls_DrawDebug();
 
 	// Show update dialog if needed
 	if (updt.UpdateStatus != UpdateStatus::Finished)

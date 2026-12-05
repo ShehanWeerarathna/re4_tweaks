@@ -52,7 +52,12 @@ Do not overwrite the user's `dinput8.ini` after the first install unless new set
 
 ## Current phase
 - [x] Step 1: repo explored, summary given.
-- [x] Step 2: unmodified build compiled with VS2026 and installed to Bin32 (old build backed up). Waiting for
-      Chamith to confirm the game runs.
-- [ ] Step 3: Feature 1 (camera-relative movement). First sub-step: in-game debug panel showing Leon's angle,
-      camera yaw and pressed movement keys, to confirm sign conventions.
+- [x] Step 2: unmodified build compiled with VS2026 and installed to Bin32 (old build backed up). Game runs.
+- [x] Step 3: Feature 1 (camera-relative movement) — "mostly ok and playable" (Chamith, 2026-12-05).
+  - [x] 3A: debug overlay (`dllmain/ModernControls.cpp`, ini `[MOUSE] ShowModernControlsDebug`, F1 > Mouse tab)
+        showing Leon yaw, movement direction, camera yaw, keys. Done, conventions confirmed (see NOTES.md).
+  - [x] 3B: option `[MOUSE] ModernMovement` (off by default): rewrite WASD to "forward only" + rotate Leon toward
+        camera-relative direction + compensate camera offset so it stays put. KB/M only, normal walk/run states only.
+  - Fixed: Leon spun in circles after ~180° turns (fMousePosX went past ±1; now wrapped, see NOTES.md).
+  - Requires CameraImprovements = true.
+- [ ] Step 4 (Chamith's request): camera view distance option. Then features 2-4.

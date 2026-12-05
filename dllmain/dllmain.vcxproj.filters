@@ -73,6 +73,9 @@
     <ClCompile Include="KeyboardMouseTweaks.cpp">
       <Filter>dllmain</Filter>
     </ClCompile>
+    <ClCompile Include="ModernControls.cpp">
+      <Filter>dllmain</Filter>
+    </ClCompile>
     <ClCompile Include="MouseTurning.cpp">
       <Filter>dllmain</Filter>
     </ClCompile>

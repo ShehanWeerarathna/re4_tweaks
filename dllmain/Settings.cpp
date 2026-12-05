@@ -217,6 +217,8 @@ void ReadSettingsIni(std::wstring ini_path, setType type)
 		re4t::cfg->bFixSniperZoom = ini.getBool("MOUSE", "FixSniperZoom", re4t::cfg->bFixSniperZoom);
 		re4t::cfg->bFixSniperFocus = ini.getBool("MOUSE", "FixSniperFocus", re4t::cfg->bFixSniperFocus);
 		re4t::cfg->bFixRetryLoadMouseSelector = ini.getBool("MOUSE", "FixRetryLoadMouseSelector", re4t::cfg->bFixRetryLoadMouseSelector);
+		re4t::cfg->bModernMovement = ini.getBool("MOUSE", "ModernMovement", re4t::cfg->bModernMovement);
+		re4t::cfg->bShowModernControlsDebug = ini.getBool("MOUSE", "ShowModernControlsDebug", re4t::cfg->bShowModernControlsDebug);
 
 		// KEYBOARD
 		re4t::cfg->bFallbackToEnglishKeyIcons = ini.getBool("KEYBOARD", "FallbackToEnglishKeyIcons", re4t::cfg->bFallbackToEnglishKeyIcons);
@@ -666,6 +668,8 @@ void re4t_cfg::WriteSettings(bool trainerOnly)
 		ini.setBool("MOUSE", "FixSniperZoom", re4t::cfg->bFixSniperZoom);
 		ini.setBool("MOUSE", "FixSniperFocus", re4t::cfg->bFixSniperFocus);
 		ini.setBool("MOUSE", "FixRetryLoadMouseSelector", re4t::cfg->bFixRetryLoadMouseSelector);
+		ini.setBool("MOUSE", "ModernMovement", re4t::cfg->bModernMovement);
+		ini.setBool("MOUSE", "ShowModernControlsDebug", re4t::cfg->bShowModernControlsDebug);
 
 		// KEYBOARD
 		ini.setBool("KEYBOARD", "FallbackToEnglishKeyIcons", re4t::cfg->bFallbackToEnglishKeyIcons);
@@ -1014,6 +1018,8 @@ void re4t_cfg::LogSettings()
 	spd::log()->info("| {:<30} | {:>15} |", "FixSniperZoom", re4t::cfg->bFixSniperZoom ? "true" : "false");
 	spd::log()->info("| {:<30} | {:>15} |", "FixSniperFocus", re4t::cfg->bFixSniperFocus ? "true" : "false");
 	spd::log()->info("| {:<30} | {:>15} |", "FixRetryLoadMouseSelector", re4t::cfg->bFixRetryLoadMouseSelector ? "true" : "false");
+	spd::log()->info("| {:<30} | {:>15} |", "ModernMovement", re4t::cfg->bModernMovement ? "true" : "false");
+	spd::log()->info("| {:<30} | {:>15} |", "ShowModernControlsDebug", re4t::cfg->bShowModernControlsDebug ? "true" : "false");
 	spd::log()->info("+--------------------------------+-----------------+");
 
 	// KEYBOARD

@@ -38,6 +38,7 @@ namespace re4t
 		void MathReimpl();
 		void Misc();
 		void MouseTurning();
+		void ModernControls();
 		void ModExpansion();
 		void MultithreadFix();
 		void QTEfixes();
